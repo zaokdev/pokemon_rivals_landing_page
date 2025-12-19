@@ -1,0 +1,583 @@
+@import url("https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap");
+
+:root {
+  --brand-red: #c00000; /* Rojo de los headers [cite: 268] */
+  --bg-deep-red: #8b0000; /* Fondo de la app [cite: 291] */
+  --accent-yellow: #ffcb05; /* Botones de Login/Registro [cite: 209] */
+  --card-dark: #1e1e1e; /* Fondo de inputs y tarjetas [cite: 301] */
+  --text-white: #ffffff; /* Texto general */
+  --title-font: "Press Start 2P", system-ui;
+
+  --bg-page: #121212; /* Un fondo casi negro para que el rojo resalte más */
+
+  --text-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+/* reset.css */
+* {
+  font-family: var(--text-font);
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Muy recomendado */
+}
+html {
+  font-size: 100%; /* O 16px, etc. para base */
+}
+
+body {
+  line-height: 1.5;
+  background-color: var(--bg-page);
+  color: white;
+  background-image: url(assets/icons/pokeball-icon-margen-bw.png);
+  background-size: 3.5rem;
+  background-repeat: repeat;
+  padding-top: 80px;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/*PHONE FRAME*/
+
+.phone-frame {
+  position: relative;
+  border: 14px solid #121212; /* Borde grueso negro (el chasis) */
+  border-radius: 35px; /* Esquinas muy redondas */
+
+  /* Sombras para que parezca 3D */
+  box-shadow: 0 0 0 2px #333,
+    /* Un borde gris finito exterior para resaltar del fondo */ 0 20px 40px
+      rgba(0, 0, 0, 0.6); /* Sombra difusa detrás */
+
+  /* Importante: Recorta la imagen cuadrada para que siga las curvas */
+  overflow: hidden;
+
+  /* Tamaño fijo para el marco (puedes ajustarlo) */
+  width: 280px;
+  /* No ponemos height, dejaremos que la imagen decida la altura */
+
+  background-color: #000; /* Fondo negro por si la imagen tarda en cargar */
+  transition: transform 0.3s ease; /* Animación suave al pasar el mouse */
+}
+
+.phone-frame:hover {
+  transform: scale(105%);
+}
+
+.button {
+  font-family: var(--title-font);
+  font-size: 0.7rem; /* Las fuentes pixel son grandes, hay que ajustarlas */
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+
+  padding: 18px 30px; /* Un poco más grandes para dar clic fácil */
+  cursor: pointer;
+  border: none;
+  outline: none;
+  position: relative;
+
+  /* 2. Cero bordes redondos */
+  border-radius: 0;
+
+  /* Transición rápida para que se sienta "gamey" */
+  transition: all 0.1s ease;
+}
+
+.button_primary {
+  background: linear-gradient(145deg, gold 0%, var(--accent-yellow) 100%);
+  color: black;
+  border: none;
+}
+
+.button_secondary {
+  background-color: white;
+}
+
+/*
+NAVBAR
+*/
+/* --- NAVBAR STYLES (Con tus Variables) --- */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+
+  /* Usamos un negro con transparencia manual para el efecto vidrio, 
+       ya que --bg-page es sólido (#121212) */
+  background-color: rgba(18, 18, 18, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 5%; /* Un poco más compacto */
+  height: 70px;
+}
+
+/* LOGO */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 35px; /* Ajuste para que no se vea gigante */
+  width: auto;
+}
+
+.logo-name {
+  /* AQUÍ EL CAMBIO IMPORTANTE: Usamos tu fuente pixelada */
+  font-family: var(--title-font);
+  font-size: 0.8rem; /* Las fuentes pixel suelen ser grandes, hay que bajarles */
+  color: var(--text-white);
+  letter-spacing: 1px;
+  margin-top: 4px; /* Pequeño ajuste visual */
+}
+
+/* LISTA DE NAVEGACIÓN */
+.nav-list {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+/* ENLACES */
+.nav-link {
+  font-family: var(--text-font); /* Tu fuente de sistema */
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-yellow); /* Tu amarillo #ffcb05 */
+}
+
+/* BOTÓN CTA (Ver Código) */
+.nav-link_cta {
+  font-family: var(--text-font);
+  background-color: transparent;
+
+  /* Usamos tu rojo de marca */
+  color: var(--brand-red);
+  border: 2px solid var(--brand-red);
+
+  padding: 8px 24px;
+  border-radius: 4px; /* Menos redondo para que combine con lo pixelado */
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.nav-link_cta:hover {
+  background-color: var(--brand-red);
+  color: var(--text-white);
+  box-shadow: 0 0 15px rgba(192, 0, 0, 0.4);
+}
+
+/* Estilos del botón (Oculto en PC por defecto) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.menu-toggle:hover {
+  color: var(--brand-red); /* Se pone rojo al tocarlo */
+}
+
+/* --- MEDIA QUERY (Solo para Celulares) --- */
+@media (max-width: 900px) {
+  /* 1. Mostramos el botón */
+  .menu-toggle {
+    display: block;
+    position: relative;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 70px; /* La altura de tu header */
+    left: 0;
+    width: 100%;
+  }
+
+  /* 2. Transformamos el menú en una caja vertical */
+  .nav-list {
+    display: none; /* Oculto por defecto */
+    flex-direction: column; /* Lista vertical */
+    position: absolute;
+    top: 0px; /* Justo debajo del navbar */
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-page); /* Fondo casi negro (#121212) */
+    border-bottom: 2px solid var(--brand-red); /* Detalle rojo abajo */
+    padding: 1rem 0;
+    text-align: center;
+    gap: 1.5rem;
+    box-shadow: 0 10px 10px rgba(0, 0, 0, 0.5);
+  }
+
+  /* 3. Clase mágica para mostrarlo (JS la activará) */
+  .nav-list.active {
+    display: flex;
+    animation: slideDown 0.3s ease; /* Animación de entrada suave */
+  }
+
+  /* 4. Ajustes para los enlaces en móvil */
+  .nav-link {
+    font-size: 1.1rem; /* Más grandes para tocar con el dedo */
+    display: block;
+    padding: 10px;
+  }
+}
+
+/* Animación de caída */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/*HERO*/
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 24px;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+}
+
+.hero-content-title {
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hero-content-text {
+  font-family: var(--text-font);
+}
+
+.hero-content-title_active {
+  color: var(--brand-red);
+}
+
+.hero-content-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  gap: 20px;
+}
+
+.hero-button_primary {
+  font-weight: 900;
+  padding: 1rem 2.5rem;
+  box-shadow: 0 4px 15px rgba(255, 203, 5, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.hero-button_primary:hover {
+  transform: scale(1.05);
+}
+
+.hero-button_secondary {
+  padding: 1rem 2rem;
+  transition: transform 0.2s ease;
+}
+
+.hero-button_secondary:hover {
+  transform: scale(1.05);
+}
+
+.hero-image-container {
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.hero-image-container:hover {
+  transform: scale(105%);
+}
+
+.pokemon-wrapper {
+  position: absolute;
+
+  overflow: hidden;
+  z-index: 2;
+}
+
+.random-pokemon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+  transform: scale(1.2);
+
+  transform-origin: bottom center;
+}
+
+/*TECH STACK*/
+/* --- TECH STACK SECTION --- */
+.tech-stack {
+  background-color: #0a0a0a; /* Un negro un pelín diferente para separar secciones */
+  padding: 3rem 0;
+  text-align: center;
+  overflow: hidden; /* Importante para que no salga barra de scroll horizontal */
+  border-bottom: 1px solid #333; /* Línea sutil separadora */
+}
+
+.tech-title {
+  color: #666; /* Gris oscuro para no robar atención */
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+/* --- EL SLIDER MÁGICO --- */
+.slider {
+  height: 90px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  width: 100%; /* Ocupa todo el ancho */
+  display: flex;
+  align-items: center;
+}
+
+/* Las máscaras de degradado a los lados (Efecto Pro) */
+.slider::before,
+.slider::after {
+  background: linear-gradient(to right, #0a0a0a 0%, rgba(10, 10, 10, 0) 100%);
+  content: "";
+  height: 90px;
+  position: absolute;
+  width: 150px; /* Ancho del desvanecimiento */
+  z-index: 2;
+}
+
+.slider::before {
+  left: 0;
+  top: 0;
+}
+
+.slider::after {
+  right: 0;
+  top: 0;
+  transform: rotateZ(180deg);
+}
+
+/* La pista que se mueve */
+.slide-track {
+  display: flex;
+  width: calc(
+    200px * 14
+  ); /* Ajuste matemático: 200px ancho x 14 slides (7 reales + 7 copias) */
+  animation: scroll 30s linear infinite; /* 30s es la velocidad, ajústalo a tu gusto */
+}
+
+/* Cada logo individual */
+.slide {
+  height: 60px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* Espacio entre icono y texto */
+
+  color: #888;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: "Inter", sans-serif; /* O tu fuente principal */
+  transition: color 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima de un logo */
+.slide:hover {
+  color: #fff; /* Se ilumina a blanco */
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* LA ANIMACIÓN */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(
+      calc(-200px * 7)
+    ); /* Se mueve el ancho de los 7 slides originales */
+  }
+}
+
+/*FEATURES*/
+
+.features {
+  display: flex;
+  width: 100%;
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.features-container {
+  max-width: 400px;
+  margin: 0 auto;
+  display: grid;
+  gap: 2rem;
+}
+
+.features-card {
+  background-color: var(--card-dark);
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.features-img {
+  width: 6rem;
+}
+
+/*GALERIA*/
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.gallery-header {
+  text-align: center;
+}
+
+.section-title {
+  text-align: center;
+  font-family: var(--title-font);
+}
+
+.section-subtitle {
+  margin-top: 1rem;
+  text-align: center;
+}
+.gallery-frame {
+  transform: scale(90%);
+}
+
+.gallery-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: start;
+  }
+
+  .tech-stack {
+    margin-top: 3rem;
+  }
+
+  .pokemon-wrapper {
+    bottom: -100px;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-right: 2rem;
+  }
+
+  .hero-content-title {
+    font-size: 3rem;
+  }
+
+  .hero-content-text {
+    font-size: 1.4rem;
+  }
+
+  .hero-content-button-container {
+    flex-direction: row;
+    align-items: end;
+  }
+
+  .hero-button_primary {
+    padding: 1.5rem 2.9rem;
+  }
+
+  .features {
+  }
+
+  .features-container {
+    max-width: 100%;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .gallery {
+    max-width: 100%;
+    display: flex;
+    align-items: normal;
+    gap: 2rem;
+  }
+
+  .gallery-header {
+    margin-top: 2rem;
+    text-align: center;
+  }
+
+  .gallery-grid {
+    max-width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+  }
+
+  .gallery-frame_main {
+    transform: scale(100%);
+  }
+}
